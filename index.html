@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Professional Calculator updated title again</title>
+    <title>Professional Calculator</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
       rel="stylesheet"
@@ -43,103 +43,105 @@
         <div id="number-container" class="text-gray-400 text-sm mb-1 h-6">
 
         </div>
-        <div class="text-white text-4xl font-light h-12">2222.21</div>
+        <div id="result" class="text-white text-4xl font-light h-12"></div>
       </div>
 
       <!-- Button Grid -->
       <div class="buttons-grid grid grid-cols-4 gap-3 p-5 bg-gray-100">
         <!-- First Row -->
         <button
-          class="btn bg-red-500 hover:bg-red-600 text-white font-bold py-4 rounded-lg text-xl"
+          class="btn btn-backspace bg-red-500 hover:bg-red-600 text-white font-bold py-4 rounded-lg text-xl"
         >
           <i class="fas fa-backspace"></i>
         </button>
         <button
+        id="btn-clear"
           class="btn bg-gray-200 hover:bg-gray-300 font-bold py-4 rounded-lg text-gray-700"
         >
           C
         </button>
         <button
+        id="btn-sign"
           class="btn bg-gray-200 hover:bg-gray-300 font-bold py-4 rounded-lg text-gray-700"
         >
           ±
         </button>
         <button
-        id="divide-opera"
-          class="btn bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-4 rounded-lg"
+       
+          class="btn btn-operator bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-4 rounded-lg"
         >
           ÷
         </button>
 
         <!-- Second Row -->
         <button id="7"
-          class="btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
+          class="btn number-btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
         >
           7
         </button>
         <button
-          class="btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
+          class="btn number-btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
         >
           8
         </button>
         <button
-          class="btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
+          class="btn number-btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
         >
           9
         </button>
         <button
-          class="btn bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-4 rounded-lg"
+          class="btn btn-operator bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-4 rounded-lg"
         >
           ×
         </button>
 
         <!-- Third Row -->
         <button
-          class="btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
+          class="btn number-btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
         >
           4
         </button>
         <button
-          class="btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
+          class="btn number-btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
         >
           5
         </button>
         <button
-          class="btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
+          class="btn number-btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
         >
           6
         </button>
         <button
-          class="btn bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-4 rounded-lg"
+          class="btn btn-operator bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-4 rounded-lg"
         >
           -
         </button>
 
         <!-- Fourth Row -->
         <button
-          class="btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
+          class="btn number-btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
         >
           1
         </button>
         <button
-          class="btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
+          class="btn number-btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
         >
           2
         </button>
         <button
-          class="btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
+          class="btn number-btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
         >
           3
         </button>
         <button
-          class="btn bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-4 rounded-lg"
+          class="btn btn-operator bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-4 rounded-lg"
         >
           +
         </button>
 
         <!-- Fifth Row -->
         <button
-          class="btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
+          class="btn number-btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
         >
           0
         </button>
@@ -149,12 +151,13 @@
           .
         </button>
         <button
-          class="btn bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
+          class="btn btn-operator bg-white hover:bg-gray-100 font-medium py-4 rounded-lg shadow-sm text-lg"
         >
           %
         </button>
         <button
-          class="btn bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-lg text-xl"
+        id="btn-equal"
+          class="btn  bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-lg text-xl"
         >
           =
         </button>
@@ -162,7 +165,7 @@
 
       <!-- Branding -->
       <div class="bg-gray-800 text-center py-3 text-xs text-gray-400">
-        <i class="fas fa-calculator mr-1"></i> CalcPro © 2023
+        <i class="fas fa-calculator mr-1"></i> CalcPro © 2025
       </div>
     </div>
 
